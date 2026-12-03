@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>מסלולים ותשלום – Kali Learning Hub</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: sans-serif; max-width: 1000px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; background: #f7f8fa; }
+        nav a { margin-left: 16px; color: #2563eb; text-decoration: none; }
+        h1 { text-align: center; margin-bottom: 4px; }
+        .subtitle { text-align: center; color: #666; margin-top: 0; }
+        .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 32px; }
+        .plan { position: relative; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; }
+        .plan.featured { border: 2px solid #2563eb; }
+        .badge { position: absolute; top: -12px; right: 24px; background: #2563eb; color: #fff; font-size: 12px; padding: 2px 10px; border-radius: 999px; }
+        .plan h2 { margin: 8px 0 0; }
+        .price { font-size: 32px; font-weight: bold; margin: 8px 0; }
+        .price span { font-size: 14px; font-weight: normal; color: #666; }
+        .plan ul { padding-right: 18px; flex: 1; }
+        .pay-btn { display: block; text-align: center; background: #2563eb; color: #fff; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+        .pay-btn:hover { background: #1d4ed8; }
+        .secure { text-align: center; color: #666; font-size: 14px; margin-top: 32px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.htm">דף הבית</a>
+        <a href="pricing.html">מסלולים</a>
+    </nav>
+
+    <h1>בחרו מסלול</h1>
+    <p class="subtitle">תשלום מאובטח בכרטיס אשראי</p>
+
+    <div class="plans">
+        <div class="plan">
+            <h2>בסיסי</h2>
+            <div class="price">₪29 <span>/ חודש</span></div>
+            <ul>
+                <li>גישה לשיעורי הבסיס</li>
+                <li>תרגילים מעשיים</li>
+            </ul>
+            <a class="pay-btn" data-plan="basic" href="#">לתשלום</a>
+        </div>
+
+        <div class="plan featured">
+            <span class="badge">הכי פופולרי</span>
+            <h2>מתקדם</h2>
+            <div class="price">₪59 <span>/ חודש</span></div>
+            <ul>
+                <li>כל מה שבבסיסי</li>
+                <li>שיעורים מתקדמים</li>
+                <li>מעבדות תרגול</li>
+            </ul>
+            <a class="pay-btn" data-plan="pro" href="#">לתשלום</a>
+        </div>
+
+        <div class="plan">
+            <h2>לכל החיים</h2>
+            <div class="price">₪399 <span>חד פעמי</span></div>
+            <ul>
+                <li>כל התכנים, לתמיד</li>
+                <li>עדכונים עתידיים</li>
+            </ul>
+            <a class="pay-btn" data-plan="lifetime" href="#">לתשלום</a>
+        </div>
+    </div>
+
+    <p class="secure">🔒 התשלום מתבצע בדף מאובטח של Stripe. פרטי הכרטיס לא עוברים דרך האתר שלנו.</p>
+
+    <script>
+        // הדביקו כאן את הקישורים מ-Stripe (Payment Links)
+        const PAYMENT_LINKS = {
+            basic:    "",   // לדוגמה: https://buy.stripe.com/test_xxxxx
+            pro:      "",
+            lifetime: ""
+        };
+
+        document.querySelectorAll(".pay-btn").forEach(btn => {
+            const link = PAYMENT_LINKS[btn.dataset.plan];
+            if (link) {
+                btn.href = link;
+            } else {
+                btn.addEventListener("click", e => {
+                    e.preventDefault();
+                    alert("קישור התשלום עדיין לא הוגדר.");
+                });
+            }
+        });
+    </script>
+</body>
+</html>
